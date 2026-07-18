@@ -31,6 +31,7 @@ This application allows users to generate images from text prompts using AI mode
 - Pillow
 - Python-dotenv
 
+
 ## 📂 Project Structure
 
 multimodal-image-generator/
@@ -52,6 +53,7 @@ multimodal-image-generator/
 ```bash
 git clone https://github.com/AleezaUmer/multimodal-image-generator.git
 
+cd multimodal-image-generator
 
 ## 🎯 How It Works
 
@@ -59,8 +61,6 @@ git clone https://github.com/AleezaUmer/multimodal-image-generator.git
 2. The prompt is sent to Cloudflare Workers AI API.
 3. AI model processes the prompt.
 4. The generated image is displayed in the Streamlit application.
-
----
 
 ---
 
