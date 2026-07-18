@@ -47,7 +47,11 @@ multimodal-image-generator/
 
 ## ⚙️ Installation & Setup
 
----
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/AleezaUmer/multimodal-image-generator.git
+
 
 ## 🎯 How It Works
 
@@ -75,12 +79,7 @@ Create a `.env` file and add your API token:
 ```env
 CLOUDFLARE_API_TOKEN=your_api_token_here
 
-### 1. Clone Repository
 
-```bash
-git clone https://github.com/AleezaUmer/multimodal-image-generator.git
-
----
 
 ## 👩‍💻 Author
 
