@@ -1,29 +1,31 @@
-# AI Image Generator 🎨
+# 🎨 AI Image Generator
 
-## Description
-This project is an AI Image Generator built with Streamlit and Cloudflare Workers AI. Users can enter a text prompt and generate AI-generated images.
+An AI-powered image generation application built using **Streamlit** and **Cloudflare Workers AI**.
 
-## Features
+## 🚀 Features
+
 - Generate images from text prompts
-- Streamlit web interface
+- AI-powered image creation
+- Simple Streamlit interface
 - Cloudflare Workers AI integration
-- Environment variables for secure API keys
+- Fast image generation
 
-## Technologies Used
+## 🛠️ Technologies Used
+
 - Python
 - Streamlit
+- Cloudflare Workers AI API
 - Requests
 - Pillow
-- Python-dotenv
 
-## Installation
+## 📸 Demo
+
+Live App:
+https://multimodal-image-generator-gfsde5gu4rdzwvebaf7nqd.streamlit.app/
+
+## ▶️ Run Locally
+
+Clone repository:
 
 ```bash
-pip install -r requirements.txt
-```
-
-## Run
-
-```bash
-streamlit run app.py
-```
+git clone https://github.com/AleezaUmer/multimodal-image-generator.git
