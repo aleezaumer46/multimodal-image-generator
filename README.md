@@ -1,6 +1,6 @@
 # Multimodal AI Image Generator
 
-A Streamlit text-to-image app powered by **Cloudflare Workers AI**. Type a prompt (or pick one of the sample prompts in the sidebar), choose a diffusion model, generate an image, and download the result as a PNG.
+A Streamlit text-to-image app powered by **Cloudflare Workers AI**. Type a prompt, choose a diffusion model, generate an image, and download the result as a PNG.
 
 **Live demo:** [Open Streamlit App](https://multimodal-image-generator-gfsde5gu4rdzwvebaf7nqd.streamlit.app/)
 
@@ -13,7 +13,6 @@ A Streamlit text-to-image app powered by **Cloudflare Workers AI**. Type a promp
 ## Features
 
 - Switch between **SDXL Lightning (Fast)**, **Stable Diffusion XL Base 1.0**, and **DreamShaper 8 LCM**.
-- 1-click sample prompts in the sidebar so you can test prompts quickly.
 - Download generated images directly as PNG files.
 - Accepts `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from `.env` or directly in the sidebar.
 

@@ -13,12 +13,6 @@ IMAGE_MODELS = {
     "DreamShaper 8 LCM": "@cf/lykon/dreamshaper-8-lcm",
 }
 
-SAMPLE_PROMPTS = [
-    "Futuristic cyberpunk city at dusk with neon reflections on wet streets, ultra detailed",
-    "Minimalist 3D render of a glowing neural network crystal on a dark studio background",
-    "Watercolor landscape of misty northern mountains at sunrise, golden light",
-]
-
 
 def build_api_url(account_id: str, model_id: str) -> str:
     """Build the Cloudflare Workers AI text-to-image endpoint URL."""
@@ -32,7 +26,7 @@ def generate_image(
     model_id: str = "@cf/bytedance/stable-diffusion-xl-lightning",
     timeout: int = 120,
 ) -> bytes:
-    """Request image generation from Cloudflare Workers AI and return raw image bytes."""
+    """Request image generation from Cloudflare Workers AI and return image bytes."""
     url = build_api_url(account_id, model_id)
     headers = {
         "Authorization": f"Bearer {api_token.strip()}",
@@ -51,14 +45,8 @@ def generate_image(
 def main() -> None:
     load_dotenv()
 
-    st.set_page_config(
-        page_title="AI Image Generator",
-        page_icon="🎨",
-        layout="centered",
-    )
+    st.set_page_config(page_title="AI Image Generator", page_icon="🎨", layout="centered")
 
-    if "prompt_input" not in st.session_state:
-        st.session_state.prompt_input = ""
     if "generated_image_bytes" not in st.session_state:
         st.session_state.generated_image_bytes = None
     if "last_prompt" not in st.session_state:
@@ -79,20 +67,13 @@ def main() -> None:
         selected_label = st.selectbox("Model", list(IMAGE_MODELS.keys()), index=0)
         selected_model = IMAGE_MODELS[selected_label]
 
-        st.divider()
-        st.subheader("✨ Sample Prompts")
-        for idx, sample in enumerate(SAMPLE_PROMPTS, 1):
-            if st.button(f"Use Sample {idx}", key=f"sample_{idx}", use_container_width=True):
-                st.session_state.prompt_input = sample
-
     st.title("🎨 Multimodal AI Image Generator")
-    st.write("Generate high-resolution AI images from text prompts using Cloudflare Workers AI.")
+    st.write("Generate AI images from text prompts using Cloudflare Workers AI.")
 
     prompt = st.text_area(
         "Enter your image prompt",
-        key="prompt_input",
         height=110,
-        placeholder="Describe the scene, lighting, camera style, and details...",
+        placeholder="Describe the scene, lighting, style, and details...",
     )
 
     if st.button("🚀 Generate Image", type="primary", use_container_width=True):
@@ -112,7 +93,6 @@ def main() -> None:
                         account_id=account_id,
                         model_id=selected_model,
                     )
-                    # Validate image bytes can be decoded cleanly
                     Image.open(BytesIO(img_bytes)).verify()
                     st.session_state.generated_image_bytes = img_bytes
                     st.session_state.last_prompt = prompt.strip()
@@ -123,7 +103,11 @@ def main() -> None:
 
     if st.session_state.generated_image_bytes:
         image = Image.open(BytesIO(st.session_state.generated_image_bytes))
-        st.image(image, caption=st.session_state.last_prompt or "Generated Image", use_container_width=True)
+        st.image(
+            image,
+            caption=st.session_state.last_prompt or "Generated Image",
+            use_container_width=True,
+        )
         st.download_button(
             "📥 Download Generated Image (PNG)",
             data=st.session_state.generated_image_bytes,
