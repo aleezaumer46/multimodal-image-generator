@@ -1,92 +1,94 @@
-# 🎨 AI Image Generator
+# 🎨 Multimodal AI Image Generator
 
-An AI-powered image generation application built using **Streamlit** and **Cloudflare Workers AI**.  
-This application allows users to generate images from text prompts using AI models through an easy-to-use web interface.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Cloudflare Workers AI](https://img.shields.io/badge/Cloudflare-Workers_AI-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![Pytest](https://img.shields.io/badge/Tests-Pytest_Passing-22C55E?style=flat-square&logo=pytest&logoColor=white)
 
-## 🚀 Features
+🚀 **Live Demo:** [Open AI Image Generator](https://multimodal-image-generator-gfsde5gu4rdzwvebaf7nqd.streamlit.app/)
 
-- Generate images from text prompts
-- AI-powered image creation
-- User-friendly Streamlit interface
-- Cloudflare Workers AI API integration
-- Fast and efficient image generation
-- Download generated images
+A text-to-image generative AI web application built with **Streamlit** and **Cloudflare Workers AI**, allowing users to generate high-resolution images from natural-language prompts across multiple diffusion models and download the results as PNG files.
 
-## 📸 Demo
+---
 
-### Live Application
+## 📸 Screenshots
 
-🔗 https://multimodal-image-generator-gfsde5gu4rdzwvebaf7nqd.streamlit.app/
+### Generated Image Output
+![AI Image Generator Output](images/demo.png)
 
-### Screenshot
+### Studio Interface & Model Settings
+![AI Image Generator UI](images/ui-demo.png)
 
-![AI Image Generator Demo](images/demo.png)
+---
 
-## 🛠️ Technologies Used
+## ✨ Features
 
-- Python
-- Streamlit
-- Cloudflare Workers AI API
-- Requests
-- Pillow
-- Python-dotenv
+- **Multiple Diffusion Models:** Switch between `SDXL Lightning (Fast)`, `Stable Diffusion XL Base 1.0`, and `DreamShaper 8 LCM`.
+- **1-Click Sample Prompts:** Test prompts instantly from the sidebar.
+- **PNG Download:** Download any generated image directly with a single click.
+- **Flexible Credentials:** Automatically loads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from `.env` or accepts them in the sidebar.
+- **Robust Error Handling:** Validates image payloads and handles HTTP timeouts and API errors cleanly.
 
+---
 
 ## 📂 Project Structure
 
+```text
 multimodal-image-generator/
-│
-├── app.py # Main Streamlit application
-├── requirements.txt # Project dependencies
-├── .env # API credentials
+├── app.py               # Main Streamlit application & Cloudflare API client
+├── tests/
+│   └── test_app.py      # Unit tests for URL construction & API handling
 ├── images/
-│ └── demo.png # Project screenshot
-│
-└── README.md # Documentation
+│   ├── demo.png         # Generated image output screenshot
+│   └── ui-demo.png      # App interface & sidebar screenshot
+├── pytest.ini           # Pytest configuration
+├── requirements.txt     # Minimal Python dependencies
+├── .env.example         # Environment variable template
+├── .gitignore           # Git ignore rules
+└── README.md            # Documentation
+```
 
 ---
 
 ## ⚙️ Installation & Setup
 
-### 1. Clone Repository
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aleezaumer46/multimodal-image-generator.git
+   cd multimodal-image-generator
+   ```
 
-```bash
-git clone https://github.com/AleezaUmer/multimodal-image-generator.git
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-cd multimodal-image-generator
+3. **Configure Cloudflare Workers AI credentials:**
+   ```bash
+   copy .env.example .env
+   ```
+   Fill in `.env` (or enter credentials directly in the sidebar):
+   ```env
+   CLOUDFLARE_API_TOKEN=your_cloudflare_api_token_here
+   CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id_here
+   ```
 
-## 🎯 How It Works
-
-1. User enters a text prompt.
-2. The prompt is sent to Cloudflare Workers AI API.
-3. AI model processes the prompt.
-4. The generated image is displayed in the Streamlit application.
+4. **Run the app:**
+   ```bash
+   streamlit run app.py
+   ```
 
 ---
 
-## 📌 Future Improvements
+## 🧪 Running Tests
 
-- Add multiple AI image generation models
-- Add image download option
-- Add prompt history
-- Improve UI/UX design
-- Add user authentication
+```bash
+pytest -v
+```
 
-## 🔑 Environment Variables
-
-Create a `.env` file and add your API token:
-
-```env
-CLOUDFLARE_API_TOKEN=your_api_token_here
-
-
+---
 
 ## 👩‍💻 Author
 
-**Aleeza Umer**
-
-Artificial Intelligence Student  
-Machine Learning & Generative AI Enthusiast
-
-GitHub:
-https://github.com/AleezaUmer
+**Aleeza Umer** — BSAI Student | AI & Machine Learning Enthusiast  
+GitHub: [@aleezaumer46](https://github.com/aleezaumer46)
