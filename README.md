@@ -2,8 +2,6 @@
 
 A Streamlit text-to-image app powered by **Cloudflare Workers AI**. Type a prompt, choose a diffusion model, generate an image, and download the result as a PNG.
 
-**Live demo:** [Open Streamlit App](https://multimodal-image-generator-gfsde5gu4rdzwvebaf7nqd.streamlit.app/)
-
 ## Screenshots
 
 ![Generated Sunset Over Snowy Mountains](images/demo.png)
