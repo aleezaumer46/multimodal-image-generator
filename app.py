@@ -97,17 +97,18 @@ def main() -> None:
                     st.session_state.generated_image_bytes = img_bytes
                     st.session_state.last_prompt = prompt.strip()
                 except requests.HTTPError as err:
-                    st.error(f"API Error: {err}")
+                    detail = err.response.text[:300] if err.response is not None else str(err)
+                    st.error(f"API Error: {err} — {detail}")
                 except Exception as err:
                     st.error(f"Failed to generate image: {err}")
 
     if st.session_state.generated_image_bytes:
-        image = Image.open(BytesIO(st.session_state.generated_image_bytes))
-        st.image(
-            image,
-            caption=st.session_state.last_prompt or "Generated Image",
-            use_container_width=True,
-        )
+        with Image.open(BytesIO(st.session_state.generated_image_bytes)) as image:
+            st.image(
+                image,
+                caption=st.session_state.last_prompt or "Generated Image",
+                use_container_width=True,
+            )
         st.download_button(
             "📥 Download Generated Image (PNG)",
             data=st.session_state.generated_image_bytes,
